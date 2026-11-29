@@ -1,0 +1,34 @@
+; cdm.fio - Pruebas tipo CrystalDiskMark para fio
+; Antes de lanzarlo: cambia "filename" a una carpeta del DISCO INTERNO (no el USB live).
+[global]
+ioengine=libaio
+direct=1
+filename=/mnt/interno/fio-prueba.dat
+size=8G
+time_based=1
+ramp_time=3
+runtime=15
+group_reporting=1
+randrepeat=0
+refill_buffers=1
+stonewall
+
+[seq1m_q8t1_read]
+rw=read
+bs=1M
+iodepth=8
+
+[seq1m_q8t1_write]
+rw=write
+bs=1M
+iodepth=8
+
+[rnd4k_q32t1_read]
+rw=randread
+bs=4k
+iodepth=32
+
+[rnd4k_q1t1_read]
+rw=randread
+bs=4k
+iodepth=1
